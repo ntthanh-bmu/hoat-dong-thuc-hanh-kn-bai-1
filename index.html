@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1 — Viết sổ tay kiểm nghiệm viên, phiếu phân tích, phiếu kiểm nghiệm</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 1 — Viết sổ tay kiểm nghiệm viên, phiếu phân tích, phiếu kiểm nghiệm</h1>
+  <p>Clip không có tiếng, hãy đọc phụ đề · Số liệu mẫu A và B lấy từ dữ liệu thực nghiệm của bài</p>
+  <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 4 đoạn, câu tổng hợp và hoạt động Post-test.</p>
+  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Cả 4 đoạn, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi đoạn làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu phần và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
+<script>
+const DATA=[
+{id:1,title:"Đoạn 1 — Sổ tay kiểm nghiệm viên",video:"clip-doan-1.mp4",
+ req:"Sổ tay kiểm nghiệm viên ghi dữ liệu thực nghiệm ngay tại bàn: tên mẫu, số lô, ngày thực hiện, chỉ tiêu và dữ liệu thô của từng đơn vị. Ghi kết quả quan sát thực tế của mẫu, không ghi khoảng yêu cầu. Ghi nhầm thì gạch một nét, ghi số đúng bên cạnh, ký tên tắt; cuối trang ký tên kiểm nghiệm viên.",
+ frames:[["1.1"],["1.2"],["1.3"],["1.4"],["1.5"],["1.6"]],
+ wrong:["1.3","1.4"],
+ missingOpts:["Chưa ký tên kiểm nghiệm viên cuối trang sổ","Chưa ghi dữ liệu thô của từng đơn vị","Không thiếu bước nào"],missingOk:0,
+ hint:"Phân biệt điều ghi trong sổ là khoảng yêu cầu hay kết quả quan sát thực tế; kiểm tra phần đầu trang sổ và dòng cuối trang.",
+ errKeys:[[["khoang yeu cau","tu vang nhat","ghi khoang","yeu cau thay"],["vang nau dam","quan sat thuc te","thuc te cua mau","mau thuc te"]],
+          [["so lo","ngay thuc hien","thieu so lo","de trong"],["ghi du","bo sung","dien du","ghi so lo"]]],
+ verdictOk:"thulai",verdictLabel:"Đánh giá kết luận chất lượng của mẫu chỉ từ trang sổ tay trong đoạn này",
+ verdictKeys:[["chua ket luan","chua doi chieu"],["du lieu tho","so tay"],["muc chat luong","phieu"]],
+ model:"<ul><li><b>Thao tác đúng — khung 1.5:</b> ghi nguyên dữ liệu thô từng đơn vị V1–V10 và pH trung bình 5,4, không chỉ ghi số trung bình.</li><li><b>Lỗi sai 1 — khung 1.3:</b> ghi “màu từ vàng nhạt đến vàng nâu đậm” là ghi khoảng yêu cầu; sửa lại là ghi quan sát thực tế của mẫu A: dung dịch màu vàng nâu đậm, mùi hắc đặc trưng của iod, đồng nhất, không có cặn.</li><li><b>Lỗi sai 2 — khung 1.4:</b> đầu trang thiếu số lô và ngày thực hiện; sửa lại là ghi đủ số lô, ngày thực hiện cùng tên mẫu.</li><li><b>Bước còn thiếu:</b> chưa ký tên kiểm nghiệm viên cuối trang sổ (khung 1.6 dòng chữ ký để trống).</li><li><b>Đánh giá:</b> chưa kết luận được chất lượng mẫu chỉ từ sổ tay, vì sổ ghi dữ liệu thô, phải trình bày trong phiếu phân tích và đối chiếu mức chất lượng.</li></ul>"},
+{id:2,title:"Đoạn 2 — Phiếu phân tích",video:"clip-doan-2.mp4",
+ req:"Phiếu phân tích trình bày từng chỉ tiêu: cách tiến hành tóm tắt, dữ liệu đo, phép tính, đối chiếu mức chất lượng và kết luận của chỉ tiêu. Chỉ tiêu có số đo ghi Đạt/Không đạt kèm số liệu cụ thể trong ngoặc, ví dụ Đạt (07 phút), Không đạt (8,5). Định tính ghi Đúng/Không đúng. Định lượng mẫu nguyên liệu ghi rõ trên chế phẩm khan hoặc chế phẩm nguyên trạng.",
+ frames:[["2.1"],["2.2"],["2.3"],["2.4"],["2.5"],["2.6"]],
+ wrong:["2.4","2.5"],
+ missingOpts:["Chưa trình bày phép tính trong phiếu","Chưa ghi kết luận của chỉ tiêu","Không thiếu bước nào"],missingOk:2,
+ hint:"Kiểm tra kết luận pH có kèm số liệu đo trong ngoặc không, và định tính dùng từ Đạt hay Đúng.",
+ errKeys:[[["khong kem so lieu","thieu so lieu","chi ghi dat","khong co so"],["5,4","dat (5,4)","kem so lieu","trong ngoac"]],
+          [["dinh tinh ghi dat","ghi dat thay dung","dat thay dung"],["dung","ghi dung"]]],
+ verdictOk:"thulai",verdictLabel:"Đánh giá kết luận chung của toàn mẫu chỉ từ các phiếu phân tích trong đoạn này",
+ verdictKeys:[["chua ket luan","chua tong hop"],["tung chi tieu"],["phieu kiem nghiem","tong hop"]],
+ model:"<ul><li><b>Thao tác đúng — khung 2.3:</b> trình bày phép tính trong phiếu: tổng 201,4 ml, trung bình 20,14 ml, đơn vị nhỏ nhất 17,8 ml.</li><li><b>Lỗi sai 1 — khung 2.4:</b> pH ghi “Đạt” không kèm số liệu; sửa lại là “Đạt (5,4)”.</li><li><b>Lỗi sai 2 — khung 2.5:</b> định tính iod ghi “Đạt”; sửa lại là ghi “Đúng” vì cả ba hiện tượng đúng phản ứng của iod.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> chưa kết luận chung toàn mẫu từ phiếu phân tích, vì phiếu phân tích kết luận từng chỉ tiêu; kết luận chung nằm ở phiếu kiểm nghiệm do phụ trách phòng tổng hợp.</li></ul>"},
+{id:3,title:"Đoạn 3 — Phiếu kiểm nghiệm",video:"clip-doan-3.mp4",
+ req:"Phiếu kiểm nghiệm do phụ trách phòng tổng hợp từ các phiếu phân tích, gồm ba cột chỉ tiêu — mức chất lượng — kết quả, kết quả giữ số liệu cụ thể trong ngoặc và đúng đơn vị. Mẫu chỉ đạt khi mọi chỉ tiêu đều đạt/đúng; còn một chỉ tiêu không đạt thì kết luận chung là không đạt.",
+ frames:[["3.1"],["3.2"],["3.3"],["3.4"],["3.5"],["3.6"]],
+ wrong:["3.4","3.5"],
+ missingOpts:["Chưa tổng hợp đủ các phiếu phân tích","Chưa ký phiếu kiểm nghiệm","Không thiếu bước nào"],missingOk:2,
+ hint:"Đếm số chỉ tiêu không đạt trong bảng trước dòng kết luận chung, và kiểm tra đơn vị của khối lượng trung bình P.",
+ errKeys:[[["ket luan chung dat","con chi tieu khong dat","mot chi tieu khong dat","ghi dat khi"],["khong dat"]],
+          [["mg","sai don vi"],["0,3765 g","don vi g","gram"]]],
+ verdictOk:"khong",verdictLabel:"Đánh giá kết luận chung đúng của mẫu trong bảng tổng hợp đoạn này",
+ verdictKeys:[["khong dat"],["e. coli","e coli","8,5","87"],["chi tieu khong dat","moi chi tieu"]],
+ model:"<ul><li><b>Thao tác đúng — khung 3.3:</b> chuyển kết quả giữ số liệu trong ngoặc: Đạt (P = 0,3765 g), Đạt (RSD = 2%), Không đạt (8,0%).</li><li><b>Lỗi sai 1 — khung 3.4:</b> còn chỉ tiêu không đạt (có E. coli; pH 8,5; định lượng 87%) mà kết luận chung ghi “Đạt”; sửa lại là “Không đạt”.</li><li><b>Lỗi sai 2 — khung 3.5:</b> ghi P = 0,3765 mg sai đơn vị; sửa lại là P = 0,3765 g.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> mẫu không đạt vì còn chỉ tiêu không đạt, dù các chỉ tiêu khác đạt.</li></ul>"},
+{id:4,title:"Đoạn 4 — Áp dụng mẫu A và B",video:"clip-doan-4.mp4",
+ req:"Mẫu A dung dịch dùng ngoài 20 ml, yêu cầu giới hạn thể tích trong đề bài tập: mỗi đơn vị không dưới 90% thể tích ghi nhãn và thể tích trung bình không dưới thể tích ghi nhãn; pH 1,5–6,5. Mẫu B thuốc bột sủi bọt gói 1,5 g: dữ liệu thực nghiệm cho sẵn, chưa có bảng mức chất lượng của B để đối chiếu trong bài.",
+ frames:[["4.1"],["4.2"],["4.3"],["4.4"],["4.5"],["4.6"],["4.7"]],
+ wrong:["4.3","4.6"],
+ missingOpts:["Chưa kiểm tra lại ba giá trị m2 lệch hẳn của mẫu B","Chưa tính thể tích trung bình của mẫu A","Không thiếu bước nào"],missingOk:0,
+ hint:"So đơn vị nhỏ nhất của A với mốc 90% thể tích ghi nhãn, không chỉ nhìn trung bình; với mẫu B, kiểm tra đã có mức chất lượng để đối chiếu chưa.",
+ errKeys:[[["chi nhin trung binh","bo qua don vi nho nhat","17,8","89"],["khong dat","nho nhat","90%"]],
+          [["chua co muc chat luong","chua doi chieu","ket luan dat"],["chua ket luan","muc chat luong","kiem tra lai"]]],
+ verdictOk:"khong",verdictLabel:"Đánh giá kết luận chung của mẫu A ở cuối đoạn (ghi thêm tình trạng mẫu B trong căn cứ)",
+ verdictKeys:[["khong dat"],["17,8","89"],["chua ket luan","mau b"]],
+ model:"<ul><li><b>Thao tác đúng — khung 4.2:</b> tính đủ trung bình 20,14 ml và đơn vị nhỏ nhất 17,8 ml bằng 89,0% thể tích ghi nhãn.</li><li><b>Lỗi sai 1 — khung 4.3:</b> chỉ nhìn trung bình rồi ghi “Đạt (20,14 ml)”, bỏ qua đơn vị nhỏ nhất 17,8 ml dưới 90% nhãn; sửa lại là “Không đạt (trung bình 20,14 ml; nhỏ nhất 17,8 ml)”.</li><li><b>Lỗi sai 2 — khung 4.6:</b> kết luận mẫu B “Đạt” khi chưa có mức chất lượng để đối chiếu; sửa lại là chưa kết luận được, chờ mức chất lượng và kiểm tra lại số liệu.</li><li><b>Bước còn thiếu:</b> chưa kiểm tra lại ba giá trị m2 = 0,5743; 0,5507; 0,5989 g lệch hẳn các vỏ gói còn lại khoảng 0,05 g, không tự sửa số liệu gốc.</li><li><b>Đánh giá:</b> mẫu A không đạt chung vì giới hạn thể tích không đạt; mẫu B chưa kết luận được.</li></ul>"}
+];
+const gv=new URLSearchParams(location.search).get("gv")==="1";
+if(gv)document.body.classList.add("gv");
+const state={};let current=1;
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function hit(text,groups){const t=norm(text);return groups.every(g=>g.some(k=>t.includes(norm(k))));}
+DATA.forEach(d=>{
+  state[d.id]={selected:new Set(),attempts:0,done:false};
+  const b=document.createElement("button");b.id="nav"+d.id;b.textContent=d.title.replace("Đoạn ","");
+  b.onclick=()=>show(d.id);nav.appendChild(b);
+  const sec=document.createElement("section");sec.className="ind";sec.id="sec"+d.id;
+  sec.innerHTML=`
+   <h2>${d.title}</h2><div class="req">${d.req}</div>
+   <video controls preload="metadata" playsinline src="${d.video}"></video>
+   <div class="quiz">
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <div class="frame-picker" hidden>
+      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <div class="error-details">${d.frames.map(f=>`
+        <div class="error-detail" data-code="${f[0]}" hidden>
+          <h3>Khung ${f[0]}</h3>
+          <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
+          <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
+        </div>`).join("")}
+      </div>
+    </div>
+    <fieldset><legend>2) Bước nào còn thiếu trong đoạn clip?</legend>
+      ${d.missingOpts.map((o,i)=>`<label class="opt"><input type="radio" name="miss${d.id}" value="${i}"> ${o}</label>`).join("")}
+    </fieldset>
+    <fieldset><legend>3) ${d.verdictLabel}</legend>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="dat"> Đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="khong"> Không đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="thulai"> Chưa kết luận được</label>
+      <textarea id="verTxt${d.id}" placeholder="Căn cứ số liệu/mức chất lượng: …" style="margin-top:8px"></textarea>
+    </fieldset>
+    <button class="submit" type="button">Nộp nhận xét</button>
+    <div class="feedback"></div>
+    <div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3>${d.model}</div>
+   </div>`;
+  main.appendChild(sec);
+  const picker=sec.querySelector(".frame-picker"),reveal=sec.querySelector(".reveal-frames");
+  reveal.onclick=()=>{
+    picker.hidden=!picker.hidden;
+    reveal.setAttribute("aria-expanded",String(!picker.hidden));
+    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+  };
+  sec.querySelectorAll(".frame-choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const code=btn.dataset.code,st=state[d.id],detail=sec.querySelector(`.error-detail[data-code="${code}"]`);
+      if(st.selected.has(code)){st.selected.delete(code);btn.setAttribute("aria-pressed","false");detail.hidden=true;}
+      else{st.selected.add(code);btn.setAttribute("aria-pressed","true");detail.hidden=false;}
+    };
+  });
+  sec.querySelector(".submit").onclick=()=>grade(d,sec);
+});
+const fin=document.createElement("section");fin.className="ind";fin.id="sec5";
+fin.innerHTML=`<h2>Câu hỏi tổng hợp cuối bài</h2>
+<table><tr><th>Mẫu</th><th>Dữ liệu chính</th><th>Yêu cầu đối chiếu</th></tr>
+<tr><td>A — dung dịch dùng ngoài 20 ml</td><td>Thể tích trung bình 20,14 ml; đơn vị nhỏ nhất 17,8 ml; pH 5,4; định tính iod (+)</td><td>Mỗi đơn vị không dưới 90% nhãn; trung bình không dưới nhãn; pH 1,5–6,5</td></tr>
+<tr><td>B — bột sủi bọt gói 1,5 g</td><td>Giảm KL do làm khô 2,66 · 2,62 · 2,73%; độ tan 1,4–1,9 phút; định tính paracetamol màu tím (+); ba m2 lệch hẳn</td><td>Chưa có bảng mức chất lượng của B trong bài</td></tr></table>
+<p class="debai">Hãy kết luận mẫu A đạt hay không đạt, và nêu tình trạng kết luận của mẫu B kèm căn cứ.</p>
+<label class="opt"><input type="radio" name="finVer" value="dat"> Mẫu A đạt yêu cầu</label>
+<label class="opt"><input type="radio" name="finVer" value="khong"> Mẫu A không đạt yêu cầu</label>
+<label class="opt"><input type="radio" name="finVer" value="thulai"> Mẫu A chưa kết luận được</label>
+<textarea id="finTxt" placeholder="Căn cứ mẫu A: … Mẫu B: …" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp kết luận</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Mẫu A không đạt: thể tích trung bình 20,14 ml đạt yêu cầu trung bình nhưng đơn vị nhỏ nhất 17,8 ml bằng 89,0% thể tích ghi nhãn, dưới mốc 90%, nên giới hạn thể tích không đạt và mẫu không đạt chung dù pH 5,4 đạt và định tính đúng. Mẫu B chưa kết luận được vì chưa có mức chất lượng để đối chiếu và cần kiểm tra lại ba giá trị m2 = 0,5743; 0,5507; 0,5989 g lệch hẳn các vỏ gói còn lại.</p></div>`;
+main.appendChild(fin);
+const fb=document.createElement("button");fb.id="nav5";fb.textContent="Tổng hợp";fb.onclick=()=>show(5);nav.appendChild(fb);
+let finAttempts=0,finDone=false;
+fin.querySelector(".submit").onclick=()=>{
+  if(finDone)return;
+  const v=(fin.querySelector('input[name=finVer]:checked')||{}).value;
+  const t=document.getElementById("finTxt").value.trim();
+  const box=fin.querySelector(".feedback");
+  if(!v||t.length<15){box.className="feedback hint";box.innerHTML="<h3>Bạn chưa trả lời đầy đủ.</h3><p>Hãy chọn kết luận cho mẫu A và ghi ngắn căn cứ của cả hai mẫu rồi nộp lại. Lần nộp chưa đầy đủ này không tính là một lần làm.</p>";return;}
+  const parts={"kết luận mẫu A":v==="khong",
+    "căn cứ thể tích mẫu A":hit(t,[["17,8","89"],["90","nho nhat"]]),
+    "tình trạng mẫu B":hit(t,[["chua ket luan","chua co muc"],["muc chat luong","m2","kiem tra lai"]])};
+  const allOk=Object.values(parts).every(Boolean);
+  finAttempts++;
+  if(allOk||finAttempts>=2){
+    finDone=true;fin.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận câu tổng hợp.</h3><p>Hãy chuyển sang hoạt động Post-test ở mục lục phía trên. Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();show(current);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${finAttempts}</h3><p>Gợi ý ôn tập: so đơn vị nhỏ nhất của A với mốc 90% nhãn; với B, kiểm tra đã có mức chất lượng và số liệu m2 đã tin cậy chưa. Hãy nộp lần 2.</p>`;
+  }
+};
+const post=document.createElement("section");post.className="ind";post.id="sec6";
+post.innerHTML=`<h2>Hoạt động Post-test nhiều hình thức</h2>
+<div class="req">Hãy hoàn thiện cả 4 hoạt động dưới đây. Mỗi hoạt động làm tối đa 2 lần; sau mỗi lần nộp, trang cho biết hoạt động đó đúng hay chưa đúng, bạn đã đúng bao nhiêu trên 4 hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</div>
+<div class="lan3-banner" id="lan3Notice"></div>
+<div class="gv-answer"><h3>Hướng dẫn giáo viên — mở lần ba tính điểm</h3><p>Sau khi kết thúc buổi thực hành trên lớp, gửi cho sinh viên địa chỉ trang này kèm tham số <b>?lan3=10</b> để mở lần ba tính điểm với thời gian làm bài 10 phút; đổi số sau dấu bằng để chọn thời lượng khác, ví dụ ?lan3=15 là 15 phút, ?lan3=1 mở lần ba với thời lượng mặc định 10 phút. Đồng hồ đếm ngược bắt đầu khi sinh viên mở link, hết giờ trang tự nộp và khóa bài. Sinh viên nộp một lượt đủ 4 hoạt động; sau khi nộp hoặc hết giờ, trang hiện kết quả, tỉ lệ phần trăm và đáp án, sinh viên không sửa bài được nữa.</p></div>
+
+<article class="post-card" id="post1">
+<h3>Post-test 1 — Điền chỗ trống trên phiếu kiểm nghiệm</h3>
+<p class="debai">Hãy ghi kết quả vào phiếu kiểm nghiệm cho từng chỉ tiêu dưới đây.</p>
+<p>pH mức chất lượng 5,5–7,0, kết quả đo 8,5. Ghi kết quả: <input type="text" id="pt1a" placeholder="Ví dụ: … (…)" autocomplete="off"></p>
+<p>Định tính paracetamol, phản ứng đặc trưng xuất hiện đúng hiện tượng quy định. Ghi kết quả: <input type="text" id="pt1b" autocomplete="off"></p>
+<p>Độ tan rã không quá 15 phút, kết quả đo 7 phút. Ghi kết quả: <input type="text" id="pt1c" placeholder="Ví dụ: … (… phút)" autocomplete="off"></p>
+<button class="submit" type="button">Nộp hoạt động 1</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>pH: Không đạt (8,5). Định tính paracetamol: Đúng. Độ tan rã: Đạt (07 phút).</p></div>
+</article>
+
+<article class="post-card" id="post2">
+<h3>Post-test 2 — Nối cột văn bản với nội dung ghi</h3>
+<p class="debai">Hãy nối mỗi văn bản ghi chép với nội dung ghi tương ứng.</p>
+<div class="match-row"><label for="pt2a">Sổ tay kiểm nghiệm viên</label>
+<select id="pt2a"><option value="">Chọn nội dung</option>
+<option value="tonghop">Tổng hợp mọi chỉ tiêu, kết luận chung</option>
+<option value="dulieu">Dữ liệu thô, số đo từng đơn vị ngay tại bàn</option>
+<option value="tung">Cách tiến hành, phép tính, kết luận từng chỉ tiêu</option></select></div>
+<div class="match-row"><label for="pt2b">Phiếu phân tích</label>
+<select id="pt2b"><option value="">Chọn nội dung</option>
+<option value="tonghop">Tổng hợp mọi chỉ tiêu, kết luận chung</option>
+<option value="dulieu">Dữ liệu thô, số đo từng đơn vị ngay tại bàn</option>
+<option value="tung">Cách tiến hành, phép tính, kết luận từng chỉ tiêu</option></select></div>
+<div class="match-row"><label for="pt2c">Phiếu kiểm nghiệm</label>
+<select id="pt2c"><option value="">Chọn nội dung</option>
+<option value="tonghop">Tổng hợp mọi chỉ tiêu, kết luận chung</option>
+<option value="dulieu">Dữ liệu thô, số đo từng đơn vị ngay tại bàn</option>
+<option value="tung">Cách tiến hành, phép tính, kết luận từng chỉ tiêu</option></select></div>
+<button class="submit" type="button">Nộp hoạt động 2</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Sổ tay kiểm nghiệm viên — dữ liệu thô, số đo từng đơn vị ngay tại bàn; phiếu phân tích — cách tiến hành, phép tính, kết luận từng chỉ tiêu; phiếu kiểm nghiệm — tổng hợp mọi chỉ tiêu, kết luận chung.</p></div>
+</article>
+
+<article class="post-card" id="post3">
+<h3>Post-test 3 — Sắp xếp trình tự viết ba văn bản</h3>
+<p class="debai">Hãy chọn thứ tự (1, 2, 3) viết ba văn bản ghi chép.</p>
+<div class="match-row"><label for="pt3a">Sổ tay kiểm nghiệm viên</label>
+<select id="pt3a"><option value="">Chọn thứ tự</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="match-row"><label for="pt3b">Phiếu phân tích</label>
+<select id="pt3b"><option value="">Chọn thứ tự</option><option>1</option><option>2</option><option>3</option></select></div>
+<div class="match-row"><label for="pt3c">Phiếu kiểm nghiệm</label>
+<select id="pt3c"><option value="">Chọn thứ tự</option><option>1</option><option>2</option><option>3</option></select></div>
+<button class="submit" type="button">Nộp hoạt động 3</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Thứ tự đúng: 1) sổ tay kiểm nghiệm viên; 2) phiếu phân tích; 3) phiếu kiểm nghiệm.</p></div>
+</article>
+
+<article class="post-card" id="post4">
+<h3>Post-test 4 — Đánh giá kết luận mẫu</h3>
+<p class="debai">Hãy đánh giá dòng kết luận chung trong phiếu kiểm nghiệm dưới đây.</p>
+<p>Một phiếu kiểm nghiệm có 5 chỉ tiêu đạt và 1 chỉ tiêu không đạt (định lượng 87%, mức 90,0–110,0%), dòng kết luận chung ghi “Mẫu đạt yêu cầu chất lượng”.</p>
+<label class="opt"><input type="radio" name="pt4" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt4" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt4" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt4" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt4txt"><b>Giải thích:</b></label></p>
+<textarea id="pt4txt" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp hoạt động 4</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Kết luận mẫu sai, mẫu không đạt vì còn một chỉ tiêu không đạt (định lượng 87% ngoài mức 90,0–110,0%); mẫu chỉ đạt khi mọi chỉ tiêu đều đạt/đúng.</p><p>Lựa chọn đúng: <b>Không đạt</b>. Giải thích mẫu: còn một chỉ tiêu không đạt (định lượng 87% ngoài mức 90,0–110,0%) nên mẫu không đạt; mẫu chỉ đạt khi mọi chỉ tiêu đều đạt/đúng.</p></div>
+</article>
+
+<div id="completion" class="completion-box" hidden>
+<h3 style="margin:0 0 8px">Bạn đã hoàn thiện hoạt động</h3>
+<p>Bạn đã trả lời đầy đủ câu hỏi của cả 4 đoạn, câu tổng hợp và 4 hoạt động Post-test. Hãy chụp hoặc lưu màn hình hoàn thành này để đối chiếu khi vào lớp nếu giảng viên yêu cầu.</p>
+<p id="completionScore"></p>
+<p><b>Đáp án chi tiết sẽ được thảo luận trên lớp.</b></p>
+</div>`;
+main.appendChild(post);
+const pb=document.createElement("button");pb.id="nav6";pb.textContent="Post-test";pb.onclick=()=>show(6);nav.appendChild(pb);
+const postState={};const postValidators={},postHints={};
+function postScore(){const c=[1,2,3,4].filter(i=>postState[i]&&postState[i].correct).length;return{c,p:Math.round(c/4*100)};}
+function criteriaScore(){const c=[1,2,3,4].filter(i=>state[i].correct).length;return{c,p:Math.round(c/4*100)};}
+function radioVal(name){const el=post.querySelector(`input[name=${name}]:checked`);return el?el.value:"";}
+function submitPost(n,validate,hint){
+  const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+  const st=postState[n]||(postState[n]={attempts:0,done:false});
+  if(st.done)return;
+  const result=validate();
+  if(result.missing&&result.missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${result.missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+  }
+  st.attempts++;
+  const parts=result.parts,allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const sc=postScore();
+  const scoreLine=`<p><b>Hoạt động Post-test ${n}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${sc.c}/4 hoạt động Post-test (${sc.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    st.done=true;card.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành hoạt động Post-test ${n}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${hint}</p><p>Hãy xem lại nội dung bài và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+postValidators[1]=()=>{
+  const g=id=>document.getElementById(id).value.trim();
+  const missing=[];
+  if(!g("pt1a"))missing.push("ghi kết quả pH");
+  if(!g("pt1b"))missing.push("ghi kết quả định tính paracetamol");
+  if(!g("pt1c"))missing.push("ghi kết quả độ tan rã");
+  if(missing.length)return{missing};
+  return{parts:{"kết quả pH kèm số liệu":hit(g("pt1a"),[["khong dat"],["8,5"]]),
+    "kết quả định tính":norm(g("pt1b"))==="dung",
+    "kết quả độ tan rã kèm số liệu":hit(g("pt1c"),[["dat"],["07","7 phut"]])&&!norm(g("pt1c")).includes("khong")}};
+};postHints[1]="kết quả chỉ tiêu có số đo ghi Đạt/Không đạt kèm số liệu cụ thể trong ngoặc, định tính ghi Đúng/Không đúng.";
+postValidators[2]=()=>{
+  const g=id=>document.getElementById(id).value;
+  if(!g("pt2a")||!g("pt2b")||!g("pt2c"))return{missing:["nối đủ ba văn bản với nội dung ghi"]};
+  return{parts:{"nội dung sổ tay kiểm nghiệm viên":g("pt2a")==="dulieu",
+    "nội dung phiếu phân tích":g("pt2b")==="tung",
+    "nội dung phiếu kiểm nghiệm":g("pt2c")==="tonghop"}};
+};postHints[2]="sổ tay ghi dữ liệu thô tại bàn, phiếu phân tích trình bày từng chỉ tiêu, phiếu kiểm nghiệm tổng hợp toàn mẫu.";
+postValidators[3]=()=>{
+  const g=id=>document.getElementById(id).value;
+  if(!g("pt3a")||!g("pt3b")||!g("pt3c"))return{missing:["chọn thứ tự cho đủ ba văn bản"]};
+  return{parts:{"thứ tự sổ tay kiểm nghiệm viên":g("pt3a")==="1",
+    "thứ tự phiếu phân tích":g("pt3b")==="2",
+    "thứ tự phiếu kiểm nghiệm":g("pt3c")==="3"}};
+};postHints[3]="trình tự ghi chép đi từ dữ liệu thô tại bàn, qua trình bày từng chỉ tiêu, đến tổng hợp kết luận chung.";
+postValidators[4]=()=>{
+  const v=radioVal("pt4"),t=document.getElementById("pt4txt").value.trim();
+  const missing=[];
+  if(!v)missing.push("đánh giá dòng kết luận chung");
+  if(t.length<10)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length)return{missing};
+  return{parts:{"đánh giá kết luận mẫu":v==="khong",
+    "căn cứ chỉ tiêu không đạt":hit(t,[["khong dat"],["87","chi tieu","moi chi tieu"]])}};
+};postHints[4]="mẫu chỉ đạt khi mọi chỉ tiêu đều đạt/đúng; còn một chỉ tiêu không đạt thì kết luận chung là không đạt.";
+const lan3Param=new URLSearchParams(location.search).get("lan3");
+const lan3Mode=lan3Param!==null;
+const lan3Minutes=lan3Mode?(Number(lan3Param)>1?Number(lan3Param):10):0;
+let lan3Finished=false,lan3Timer=null;
+const lan3Notice=document.getElementById("lan3Notice");
+if(!lan3Mode){
+  lan3Notice.innerHTML="<b>Post-test lần ba tính điểm chưa mở.</b> Hai lần làm hiện tại là luyện tập. Lần ba tính điểm sẽ do giảng viên mở bằng link riêng sau khi kết thúc buổi thực hành trên lớp theo thời khóa biểu, có giới hạn thời gian làm bài.";
+  for(let n=1;n<=4;n++)document.querySelector("#post"+n+" .submit").onclick=()=>submitPost(n,postValidators[n],postHints[n]);
+}else{
+  lan3Notice.innerHTML=`<b>Post-test lần ba — tính điểm.</b> Hãy làm đủ cả 4 hoạt động rồi nộp một lần. Thời gian làm bài: <b>${lan3Minutes} phút</b>, đồng hồ đếm ngược đã bắt đầu; hết giờ trang tự nộp và khóa bài. Sau khi nộp, trang hiện kết quả và đáp án, bạn không sửa bài được nữa. <span class="timer" id="lan3Timer"></span>`;
+  post.querySelectorAll(".post-card .submit").forEach(b=>b.style.display="none");
+  const lan3Btn=document.createElement("button");lan3Btn.className="submit";lan3Btn.id="lan3Submit";
+  lan3Btn.textContent="Nộp bài Post-test lần ba (tính điểm)";
+  document.getElementById("completion").before(lan3Btn);
+  const resultBox=document.createElement("div");resultBox.className="completion-box";resultBox.id="lan3Result";resultBox.hidden=true;
+  document.getElementById("completion").before(resultBox);
+  const deadline=Date.now()+lan3Minutes*60000;
+  function tickLan3(){
+    const left=Math.max(0,deadline-Date.now());
+    const mm=String(Math.floor(left/60000)).padStart(2,"0"),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    document.getElementById("lan3Timer").textContent="Thời gian còn lại: "+mm+":"+ss;
+    if(left<=0)finishLan3(true);
+  }
+  function finishLan3(auto){
+    if(lan3Finished)return;
+    const results={},missingAll=[];
+    for(let n=1;n<=4;n++){
+      const r=postValidators[n]();
+      if(r.missing&&r.missing.length){results[n]=false;missingAll.push("Hoạt động "+n+": "+r.missing.join("; "));}
+      else results[n]=Object.values(r.parts).every(Boolean);
+    }
+    if(!auto&&missingAll.length){
+      resultBox.hidden=false;
+      resultBox.innerHTML="<h3>Bạn chưa trả lời đầy đủ, chưa nộp bài lần ba.</h3><p>Còn thiếu: "+missingAll.join(" · ")+". Hãy bổ sung rồi nộp lại trong thời gian còn lại.</p>";
+      resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+    }
+    lan3Finished=true;clearInterval(lan3Timer);
+    let correct=0;
+    for(let n=1;n<=4;n++){
+      const st=postState[n]||(postState[n]={attempts:0,done:false});
+      st.attempts=3;st.done=true;st.correct=results[n];if(results[n])correct++;
+      const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+      box.className=results[n]?"feedback ok":"feedback hint";
+      box.innerHTML=`<h3>Hoạt động Post-test ${n} (lần ba tính điểm): ${results[n]?"Đúng":"Chưa đúng"}.</h3><p>Bài làm đã được khóa, đáp án của hoạt động này hiện ngay dưới đây.</p>`;
+      const ans=card.querySelector(".gv-answer h3");if(ans)ans.textContent="Đáp án";
+    }
+    post.querySelectorAll(".post-card input,.post-card select,.post-card textarea,.post-card button").forEach(el=>el.disabled=true);
+    lan3Btn.disabled=true;document.body.classList.add("lan3-done");
+    const pct=Math.round(correct/4*100);
+    resultBox.hidden=false;
+    resultBox.innerHTML=`<h3>Kết quả Post-test lần ba${auto?" (hết giờ, trang tự nộp)":""}</h3><p><b>Bạn đã đúng ${correct}/4 hoạt động Post-test (${pct}%).</b> Đây là điểm lần ba tính chính thức, chấm trên bài bạn đã nộp; bài làm đã khóa và không sửa được nữa. Đáp án từng hoạt động hiện ở mỗi hoạt động phía trên.</p><p>Hãy chụp màn hình kết quả này và nộp lại theo yêu cầu của giảng viên.</p>`;
+    lan3Notice.innerHTML="<b>Post-test lần ba đã nộp và khóa bài.</b> Kết quả và đáp án hiện ở phần Post-test phía dưới.";
+    resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  lan3Btn.onclick=()=>finishLan3(false);
+  tickLan3();lan3Timer=setInterval(tickLan3,250);
+}
+function show(id){
+  current=id;
+  document.querySelectorAll("section.ind").forEach(s=>s.classList.add("show"));
+  for(let i=1;i<=6;i++){const b=document.getElementById("nav"+i);
+    b.classList.toggle("active",i===id);
+    b.disabled=false;
+    if(i<=4)b.classList.toggle("done",state[i].done);
+    if(i===5)b.classList.toggle("done",finDone);}
+  const target=document.getElementById("sec"+id);
+  if(target&&window.__started)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkCompletion(){
+  const allCriteria=[1,2,3,4].every(i=>state[i].done);
+  const allPost=[1,2,3,4].every(i=>postState[i]&&postState[i].done);
+  if(allCriteria&&finDone&&allPost){
+    const done=document.getElementById("completion");done.hidden=false;
+    const ps=postScore(),cs=criteriaScore();
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/4 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/4 đoạn trong phần chọn khung hình (${cs.p}%).`;
+    done.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function grade(d,sec){
+  const st=state[d.id];
+  if(st.done)return;
+  const miss=(sec.querySelector(`input[name=miss${d.id}]:checked`)||{}).value;
+  const ver=(sec.querySelector(`input[name=ver${d.id}]:checked`)||{}).value;
+  const verTxt=document.getElementById("verTxt"+d.id).value.trim();
+  const box=sec.querySelector(".feedback");
+  const missing=[];
+  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  const errTxt={},fixTxt={};
+  sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
+  sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
+  st.selected.forEach(code=>{
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+  });
+  if(miss===undefined)missing.push("chọn bước còn thiếu");
+  if(!ver)missing.push("chọn đánh giá đạt/không đạt/chưa kết luận");
+  if(verTxt.length<5)missing.push("ghi căn cứ");
+  if(missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  st.attempts++;
+  const selected=[...st.selected].sort();
+  const parts={
+    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
+    "đánh giá kèm căn cứ":ver===d.verdictOk&&hit(verTxt,d.verdictKeys)};
+  const allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const cs=criteriaScore();
+  const scoreLine=`<p><b>${d.title}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${cs.c}/4 đoạn (${cs.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành ${d.title.toLowerCase()}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p><p>${d.id<4?"Hãy chuyển sang đoạn tiếp theo ở mục lục phía trên.":"Hãy trả lời câu hỏi tổng hợp cuối bài."}</p>`;
+    sec.querySelector(".submit").disabled=true;
+    finish(d);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${d.hint}</p><p>Hãy xem lại clip và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(d){
+  state[d.id].done=true;
+  checkCompletion();
+  show(current);
+}
+show(1);window.__started=true;
+</script>
+</body>
+</html>
