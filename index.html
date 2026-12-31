@@ -76,9 +76,9 @@ body.lan3-done .post-card .gv-answer{display:block}
 <body>
 <header>
   <h1>Bài 1 — Viết sổ tay kiểm nghiệm viên, phiếu phân tích, phiếu kiểm nghiệm</h1>
-  <p>Clip không có tiếng, hãy đọc phụ đề · Số liệu mẫu A và B lấy từ dữ liệu thực nghiệm của bài</p>
+  <p>Clip có tiếng và phụ đề, chọn bước có lỗi sai · Số liệu mẫu A và B lấy từ dữ liệu thực nghiệm của bài</p>
   <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 4 đoạn, câu tổng hợp và hoạt động Post-test.</p>
-  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <p>Hãy xem clip, chọn các bước có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng bước đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
   <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
 </header>
 <nav id="nav"></nav>
@@ -86,50 +86,51 @@ body.lan3-done .post-card .gv-answer{display:block}
 <footer>Cả 4 đoạn, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi đoạn làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu phần và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
 <script>
 const DATA=[
-{id:1,title:"Đoạn 1 — Sổ tay kiểm nghiệm viên",video:"clip-doan-1.mp4",
+{id:1,title:"Đoạn 1 — Sổ tay kiểm nghiệm viên",video:"clip-doan-1.mp4",stepMode:true,
  req:"Sổ tay kiểm nghiệm viên ghi dữ liệu thực nghiệm ngay tại bàn: tên mẫu, số lô, ngày thực hiện, chỉ tiêu và dữ liệu thô của từng đơn vị. Ghi kết quả quan sát thực tế của mẫu, không ghi khoảng yêu cầu. Ghi nhầm thì gạch một nét, ghi số đúng bên cạnh, ký tên tắt; cuối trang ký tên kiểm nghiệm viên.",
- frames:[["1.1"],["1.2"],["1.3"],["1.4"],["1.5"],["1.6"]],
- wrong:["1.3","1.4"],
+ frames:[["1","Chuẩn bị mẫu và sổ tay"],["2","Ghi nhận xét tính chất của mẫu"],["3","Ghi số đo và tính giá trị trung bình"],["4","Rà soát thông tin đầu trang sổ"],["5","Đối chiếu tiêu chuẩn và ký tên"]],
+ wrong:["2","4"],
  missingOpts:["Chưa ký tên kiểm nghiệm viên cuối trang sổ","Chưa ghi dữ liệu thô của từng đơn vị","Không thiếu bước nào"],missingOk:0,
  hint:"Phân biệt điều ghi trong sổ là khoảng yêu cầu hay kết quả quan sát thực tế; kiểm tra phần đầu trang sổ và dòng cuối trang.",
  errKeys:[[["khoang yeu cau","tu vang nhat","ghi khoang","yeu cau thay"],["vang nau dam","quan sat thuc te","thuc te cua mau","mau thuc te"]],
           [["so lo","ngay thuc hien","thieu so lo","de trong"],["ghi du","bo sung","dien du","ghi so lo"]]],
  verdictOk:"thulai",verdictLabel:"Đánh giá kết luận chất lượng của mẫu chỉ từ trang sổ tay trong đoạn này",
  verdictKeys:[["chua ket luan","chua doi chieu"],["du lieu tho","so tay"],["muc chat luong","phieu"]],
- model:"<ul><li><b>Thao tác đúng — khung 1.5:</b> ghi nguyên dữ liệu thô từng đơn vị V1–V10 và pH trung bình 5,4, không chỉ ghi số trung bình.</li><li><b>Lỗi sai 1 — khung 1.3:</b> ghi “màu từ vàng nhạt đến vàng nâu đậm” là ghi khoảng yêu cầu; sửa lại là ghi quan sát thực tế của mẫu A: dung dịch màu vàng nâu đậm, mùi hắc đặc trưng của iod, đồng nhất, không có cặn.</li><li><b>Lỗi sai 2 — khung 1.4:</b> đầu trang thiếu số lô và ngày thực hiện; sửa lại là ghi đủ số lô, ngày thực hiện cùng tên mẫu.</li><li><b>Bước còn thiếu:</b> chưa ký tên kiểm nghiệm viên cuối trang sổ (khung 1.6 dòng chữ ký để trống).</li><li><b>Đánh giá:</b> chưa kết luận được chất lượng mẫu chỉ từ sổ tay, vì sổ ghi dữ liệu thô, phải trình bày trong phiếu phân tích và đối chiếu mức chất lượng.</li></ul>"},
-{id:2,title:"Đoạn 2 — Phiếu phân tích",video:"clip-doan-2.mp4",
+ model:"<ul><li><b>Thao tác đúng — Bước 3:</b> ghi nguyên dữ liệu thô từng đơn vị V1–V10 và pH trung bình 5,4, không chỉ ghi số trung bình.</li><li><b>Lỗi sai 1 — Bước 2:</b> ghi “màu từ vàng nhạt đến vàng nâu đậm” là ghi khoảng yêu cầu; sửa lại là ghi quan sát thực tế của mẫu A: dung dịch màu vàng nâu đậm, mùi hắc đặc trưng của iod, đồng nhất, không có cặn.</li><li><b>Lỗi sai 2 — Bước 4:</b> đầu trang thiếu số lô và ngày thực hiện; sửa lại là ghi đủ số lô, ngày thực hiện cùng tên mẫu.</li><li><b>Bước còn thiếu:</b> chưa ký tên kiểm nghiệm viên cuối trang sổ (dòng chữ ký cuối trang để trống).</li><li><b>Đánh giá:</b> chưa kết luận được chất lượng mẫu chỉ từ sổ tay, vì sổ ghi dữ liệu thô, phải trình bày trong phiếu phân tích và đối chiếu mức chất lượng.</li></ul>"},
+{id:2,title:"Đoạn 2 — Phiếu phân tích",video:"clip-doan-2.mp4",stepMode:true,
  req:"Phiếu phân tích trình bày từng chỉ tiêu: cách tiến hành tóm tắt, dữ liệu đo, phép tính, đối chiếu mức chất lượng và kết luận của chỉ tiêu. Chỉ tiêu có số đo ghi Đạt/Không đạt kèm số liệu cụ thể trong ngoặc, ví dụ Đạt (07 phút), Không đạt (8,5). Định tính ghi Đúng/Không đúng. Định lượng mẫu nguyên liệu ghi rõ trên chế phẩm khan hoặc chế phẩm nguyên trạng.",
- frames:[["2.1"],["2.2"],["2.3"],["2.4"],["2.5"],["2.6"]],
- wrong:["2.4","2.5"],
+ frames:[["1","Chuẩn bị phiếu phân tích và sổ tay"],["2","Ghi chỉ tiêu và mức chất lượng"],["3","Ghi dữ liệu đo và phép tính"],["4","Ghi kết quả chỉ tiêu pH"],["5","Ghi kết quả định tính"],["6","Đối chiếu mức chất lượng và ký phiếu"]],
+ wrong:["4","5"],
  missingOpts:["Chưa trình bày phép tính trong phiếu","Chưa ghi kết luận của chỉ tiêu","Không thiếu bước nào"],missingOk:2,
  hint:"Kiểm tra kết luận pH có kèm số liệu đo trong ngoặc không, và định tính dùng từ Đạt hay Đúng.",
  errKeys:[[["khong kem so lieu","thieu so lieu","chi ghi dat","khong co so"],["5,4","dat (5,4)","kem so lieu","trong ngoac"]],
           [["dinh tinh ghi dat","ghi dat thay dung","dat thay dung"],["dung","ghi dung"]]],
  verdictOk:"thulai",verdictLabel:"Đánh giá kết luận chung của toàn mẫu chỉ từ các phiếu phân tích trong đoạn này",
  verdictKeys:[["chua ket luan","chua tong hop"],["tung chi tieu"],["phieu kiem nghiem","tong hop"]],
- model:"<ul><li><b>Thao tác đúng — khung 2.3:</b> trình bày phép tính trong phiếu: tổng 201,4 ml, trung bình 20,14 ml, đơn vị nhỏ nhất 17,8 ml.</li><li><b>Lỗi sai 1 — khung 2.4:</b> pH ghi “Đạt” không kèm số liệu; sửa lại là “Đạt (5,4)”.</li><li><b>Lỗi sai 2 — khung 2.5:</b> định tính iod ghi “Đạt”; sửa lại là ghi “Đúng” vì cả ba hiện tượng đúng phản ứng của iod.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> chưa kết luận chung toàn mẫu từ phiếu phân tích, vì phiếu phân tích kết luận từng chỉ tiêu; kết luận chung nằm ở phiếu kiểm nghiệm do phụ trách phòng tổng hợp.</li></ul>"},
-{id:3,title:"Đoạn 3 — Phiếu kiểm nghiệm",video:"clip-doan-3.mp4",
+ model:"<ul><li><b>Thao tác đúng — Bước 3:</b> trình bày phép tính trong phiếu: tổng 201,4 ml, trung bình 20,14 ml, đơn vị nhỏ nhất 17,8 ml.</li><li><b>Lỗi sai 1 — Bước 4:</b> pH ghi “Đạt” không kèm số liệu; sửa lại là “Đạt (5,4)”.</li><li><b>Lỗi sai 2 — Bước 5:</b> định tính iod ghi “Đạt”; sửa lại là ghi “Đúng” vì cả ba hiện tượng đúng phản ứng của iod.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> chưa kết luận chung toàn mẫu từ phiếu phân tích, vì phiếu phân tích kết luận từng chỉ tiêu; kết luận chung nằm ở phiếu kiểm nghiệm do phụ trách phòng tổng hợp.</li></ul>"},
+{id:3,title:"Đoạn 3 — Phiếu kiểm nghiệm",video:"clip-doan-3.mp4",stepMode:true,
  req:"Phiếu kiểm nghiệm do phụ trách phòng tổng hợp từ các phiếu phân tích, gồm ba cột chỉ tiêu — mức chất lượng — kết quả, kết quả giữ số liệu cụ thể trong ngoặc và đúng đơn vị. Mẫu chỉ đạt khi mọi chỉ tiêu đều đạt/đúng; còn một chỉ tiêu không đạt thì kết luận chung là không đạt.",
- frames:[["3.1"],["3.2"],["3.3"],["3.4"],["3.5"],["3.6"]],
- wrong:["3.4","3.5"],
+ frames:[["1","Chuẩn bị phiếu phân tích và phiếu kiểm nghiệm"],["2","Chuyển kết quả từng chỉ tiêu vào bảng"],["3","Ghi các dòng còn lại và khối lượng trung bình"],["4","Hoàn thiện cuối phiếu và đóng dấu"],["5","Rà soát phiếu trước khi nộp"]],
+ wrong:["2","4"],
  missingOpts:["Chưa tổng hợp đủ các phiếu phân tích","Chưa ký phiếu kiểm nghiệm","Không thiếu bước nào"],missingOk:2,
- hint:"Đếm số chỉ tiêu không đạt trong bảng trước dòng kết luận chung, và kiểm tra đơn vị của khối lượng trung bình P.",
- errKeys:[[["ket luan chung dat","con chi tieu khong dat","mot chi tieu khong dat","ghi dat khi"],["khong dat"]],
-          [["mg","sai don vi"],["0,3765 g","don vi g","gram"]]],
+ hint:"Kiểm tra đơn vị của khối lượng trung bình P khi chuyển kết quả vào bảng, và đếm số chỉ tiêu không đạt trước dòng kết luận chung.",
+ errKeys:[[["mg","sai don vi"],["0,3765 g","don vi g","gram"]],
+          [["ket luan chung dat","con chi tieu khong dat","mot chi tieu khong dat","ghi dat khi"],["khong dat"]]],
  verdictOk:"khong",verdictLabel:"Đánh giá kết luận chung đúng của mẫu trong bảng tổng hợp đoạn này",
  verdictKeys:[["khong dat"],["e. coli","e coli","8,5","87"],["chi tieu khong dat","moi chi tieu"]],
- model:"<ul><li><b>Thao tác đúng — khung 3.3:</b> chuyển kết quả giữ số liệu trong ngoặc: Đạt (P = 0,3765 g), Đạt (RSD = 2%), Không đạt (8,0%).</li><li><b>Lỗi sai 1 — khung 3.4:</b> còn chỉ tiêu không đạt (có E. coli; pH 8,5; định lượng 87%) mà kết luận chung ghi “Đạt”; sửa lại là “Không đạt”.</li><li><b>Lỗi sai 2 — khung 3.5:</b> ghi P = 0,3765 mg sai đơn vị; sửa lại là P = 0,3765 g.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> mẫu không đạt vì còn chỉ tiêu không đạt, dù các chỉ tiêu khác đạt.</li></ul>"},
-{id:4,title:"Đoạn 4 — Áp dụng mẫu A và B",video:"clip-doan-4.mp4",
+ model:"<ul><li><b>Thao tác đúng — Bước 3:</b> ghi tiếp các dòng còn lại kèm khối lượng trung bình vào phiếu.</li><li><b>Lỗi sai 1 — Bước 2:</b> ghi P = 0,3765 mg sai đơn vị; sửa lại là P = 0,3765 g.</li><li><b>Lỗi sai 2 — Bước 4:</b> còn chỉ tiêu không đạt (pH không đạt) mà kết luận chung ghi “Đạt”; sửa lại là “Không đạt”.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> mẫu không đạt vì còn chỉ tiêu không đạt, dù các chỉ tiêu khác đạt.</li></ul>"},
+{id:4,title:"Đoạn 4 — Áp dụng mẫu A và B",video:"clip-doan-4.mp4",stepMode:true,
  req:"Mẫu A dung dịch dùng ngoài 20 ml, yêu cầu giới hạn thể tích trong đề bài tập: mỗi đơn vị không dưới 90% thể tích ghi nhãn và thể tích trung bình không dưới thể tích ghi nhãn; pH 1,5–6,5. Mẫu B thuốc bột sủi bọt gói 1,5 g: dữ liệu thực nghiệm cho sẵn, chưa có bảng mức chất lượng của B để đối chiếu trong bài.",
- frames:[["4.1"],["4.2"],["4.3"],["4.4"],["4.5"],["4.6"],["4.7"]],
- wrong:["4.3","4.6"],
+ frames:[["1","Chuẩn bị bảng dữ liệu hai mẫu"],["2","Tính thể tích trung bình và đơn vị nhỏ nhất mẫu A"],["3","Chuyển kết quả giới hạn thể tích mẫu A vào phiếu"],["4","Chuyển kết quả các chỉ tiêu mẫu B vào phiếu"],["5","Tổng hợp kết luận hai mẫu và hoàn thiện phiếu"]],
+ wrong:["3","4","5"],
  missingOpts:["Chưa kiểm tra lại ba giá trị m2 lệch hẳn của mẫu B","Chưa tính thể tích trung bình của mẫu A","Không thiếu bước nào"],missingOk:0,
  hint:"So đơn vị nhỏ nhất của A với mốc 90% thể tích ghi nhãn, không chỉ nhìn trung bình; với mẫu B, kiểm tra đã có mức chất lượng để đối chiếu chưa.",
  errKeys:[[["chi nhin trung binh","bo qua don vi nho nhat","17,8","89"],["khong dat","nho nhat","90%"]],
+          [["chua co muc chat luong","chua doi chieu","ket luan dat"],["chua ket luan","muc chat luong","kiem tra lai"]],
           [["chua co muc chat luong","chua doi chieu","ket luan dat"],["chua ket luan","muc chat luong","kiem tra lai"]]],
  verdictOk:"khong",verdictLabel:"Đánh giá kết luận chung của mẫu A ở cuối đoạn (ghi thêm tình trạng mẫu B trong căn cứ)",
  verdictKeys:[["khong dat"],["17,8","89"],["chua ket luan","mau b"]],
- model:"<ul><li><b>Thao tác đúng — khung 4.2:</b> tính đủ trung bình 20,14 ml và đơn vị nhỏ nhất 17,8 ml bằng 89,0% thể tích ghi nhãn.</li><li><b>Lỗi sai 1 — khung 4.3:</b> chỉ nhìn trung bình rồi ghi “Đạt (20,14 ml)”, bỏ qua đơn vị nhỏ nhất 17,8 ml dưới 90% nhãn; sửa lại là “Không đạt (trung bình 20,14 ml; nhỏ nhất 17,8 ml)”.</li><li><b>Lỗi sai 2 — khung 4.6:</b> kết luận mẫu B “Đạt” khi chưa có mức chất lượng để đối chiếu; sửa lại là chưa kết luận được, chờ mức chất lượng và kiểm tra lại số liệu.</li><li><b>Bước còn thiếu:</b> chưa kiểm tra lại ba giá trị m2 = 0,5743; 0,5507; 0,5989 g lệch hẳn các vỏ gói còn lại khoảng 0,05 g, không tự sửa số liệu gốc.</li><li><b>Đánh giá:</b> mẫu A không đạt chung vì giới hạn thể tích không đạt; mẫu B chưa kết luận được.</li></ul>"}
+ model:"<ul><li><b>Thao tác đúng — Bước 2:</b> tính đủ trung bình 20,14 ml và đơn vị nhỏ nhất 17,8 ml bằng 89,0% thể tích ghi nhãn.</li><li><b>Lỗi sai 1 — Bước 3:</b> chỉ nhìn trung bình rồi ghi “Đạt (20,14 ml)”, bỏ qua đơn vị nhỏ nhất 17,8 ml dưới 90% nhãn; sửa lại là “Không đạt (trung bình 20,14 ml; nhỏ nhất 17,8 ml)”.</li><li><b>Lỗi sai 2 — Bước 4–5:</b> kết luận mẫu B “Đạt” khi chưa có mức chất lượng để đối chiếu; sửa lại là chưa kết luận được, chờ mức chất lượng và kiểm tra lại số liệu.</li><li><b>Bước còn thiếu:</b> chưa kiểm tra lại ba giá trị m2 = 0,5743; 0,5507; 0,5989 g lệch hẳn các vỏ gói còn lại khoảng 0,05 g, không tự sửa số liệu gốc.</li><li><b>Đánh giá:</b> mẫu A không đạt chung vì giới hạn thể tích không đạt; mẫu B chưa kết luận được.</li></ul>"}
 ];
 const gv=new URLSearchParams(location.search).get("gv")==="1";
 if(gv)document.body.classList.add("gv");
@@ -146,16 +147,16 @@ DATA.forEach(d=>{
    <h2>${d.title}</h2><div class="req">${d.req}</div>
    <video controls preload="metadata" playsinline src="${d.video}"></video>
    <div class="quiz">
-    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
-    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các ${d.stepMode?"bước":"khung hình"} có lỗi sai trong thao tác ghi chép, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng lựa chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">${d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"}</button>
     <div class="frame-picker" hidden>
-      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
-      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <p><b>1) Tích chọn nút của ${d.stepMode?"bước":"khung hình"} có lỗi sai.</b> ${d.stepMode?"Số bước tương ứng nhãn “Bước …” trong clip; ngay từ bước chuẩn bị đã là Bước 1.":"Số khung tương ứng nhãn nhỏ trong clip."}</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">${d.stepMode?"Bước":"Khung"} ${f[0]}</button>`).join("")}</div>
       <div class="error-details">${d.frames.map(f=>`
         <div class="error-detail" data-code="${f[0]}" hidden>
-          <h3>Khung ${f[0]}</h3>
+          <h3>${d.stepMode?"Bước":"Khung"} ${f[0]}${d.stepMode?" — "+f[1]:""}</h3>
           <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
-          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong ${d.stepMode?"bước":"khung"} này là …"></textarea>
           <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
           <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
         </div>`).join("")}
@@ -179,7 +180,7 @@ DATA.forEach(d=>{
   reveal.onclick=()=>{
     picker.hidden=!picker.hidden;
     reveal.setAttribute("aria-expanded",String(!picker.hidden));
-    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+    reveal.textContent=picker.hidden?(d.stepMode?"Hãy chọn bước có lỗi sai":"Hãy chọn khung hình có lỗi sai"):(d.stepMode?"Ẩn các nút bước":"Ẩn các nút khung hình");
   };
   sec.querySelectorAll(".frame-choice").forEach(btn=>{
     btn.onclick=()=>{
@@ -437,7 +438,7 @@ function checkCompletion(){
   if(allCriteria&&finDone&&allPost){
     const done=document.getElementById("completion");done.hidden=false;
     const ps=postScore(),cs=criteriaScore();
-    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/4 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/4 đoạn trong phần chọn khung hình (${cs.p}%).`;
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/4 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/4 đoạn trong phần chọn bước (${cs.p}%).`;
     done.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
 }
@@ -449,13 +450,13 @@ function grade(d,sec){
   const verTxt=document.getElementById("verTxt"+d.id).value.trim();
   const box=sec.querySelector(".feedback");
   const missing=[];
-  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  if(st.selected.size===0)missing.push(d.stepMode?"chọn ít nhất một bước có lỗi sai":"chọn ít nhất một khung hình có lỗi sai");
   const errTxt={},fixTxt={};
   sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
   sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
   st.selected.forEach(code=>{
-    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
-    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở "+(d.stepMode?"Bước ":"Khung ")+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở "+(d.stepMode?"Bước ":"Khung ")+code);
   });
   if(miss===undefined)missing.push("chọn bước còn thiếu");
   if(!ver)missing.push("chọn đánh giá đạt/không đạt/chưa kết luận");
@@ -469,9 +470,9 @@ function grade(d,sec){
   st.attempts++;
   const selected=[...st.selected].sort();
   const parts={
-    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
-    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
-    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    [d.stepMode?"chọn đúng các bước có lỗi sai":"chọn đúng các khung hình có lỗi sai"]:selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    [d.stepMode?"lỗi sai phát hiện ở từng bước đã chọn":"lỗi sai phát hiện ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    [d.stepMode?"cách chỉnh sửa ở từng bước đã chọn":"cách chỉnh sửa ở từng khung đã chọn"]:d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
     "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
     "đánh giá kèm căn cứ":ver===d.verdictOk&&hit(verTxt,d.verdictKeys)};
   const allOk=Object.values(parts).every(Boolean);
